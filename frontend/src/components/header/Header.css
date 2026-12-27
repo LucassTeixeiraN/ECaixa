@@ -1,0 +1,19 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 30px;
+    background-color: var(--light-primary-color);
+    border: var(--default-border);
+}
+
+.header-infos h1 {
+    font-size: 22px;
+    color: var(--df-text-primary-color);
+}
+
+.header-infos p {
+    font-size: 13px;
+    color: var(--df-text-secondary-color);
+}
