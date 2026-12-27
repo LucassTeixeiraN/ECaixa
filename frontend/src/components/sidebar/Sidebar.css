@@ -1,0 +1,37 @@
+.sidebar {
+    background-color: var(--primary-color);
+    padding: 28px;
+    display: grid;
+    align-content: start;
+    height: 100vh;
+    width: 270px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-container img {
+    width: 60px;
+    border-radius: 10px;
+}
+
+.logo-container h1 {
+    font-size: 22px;
+    color: var(--light-primary-color);
+}
+
+.sidebar span {
+    color: var(--df-text-secondary-color);
+    font-size: 13px;
+    margin: 30px 0;
+    font-weight: 600;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}

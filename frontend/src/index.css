@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "IBM Plex Sans";
+}
+
+:root {
+  --background-color: #F4F2EB;
+  --light-primary-color: #FEFDF8;
+  --df-text-primary-color: #26262b;
+  --df-text-secondary-color: #bec0cc;
+  --primary-color: #182e57;
+  --hover-blue-color: #476db3;
+  --light-text-primary-color: #B2B8AB;
+  --positive-color: #455C47;
+  --negative-color: #9E4F40;
+  --default-border: 1px solid #D9D6CC;
+}
+
+body {
+  background-color: var(--background-color);
+}
