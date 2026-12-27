@@ -12,6 +12,7 @@
 .sidebar-item:hover {
     cursor: pointer;
     background-color: var(--hover-blue-color);
+    color: var(--light-primary-color);
 }
 
 .sidebar-item p {

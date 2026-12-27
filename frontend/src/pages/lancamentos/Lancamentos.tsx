@@ -1,4 +1,6 @@
 import Header from '../../components/header/Header'
+import FilterContainer from './filter-container/FilterContainer'
+import Movimentations from './movimentations/Movimentations'
 
 import './Lancamentos.css'
 
@@ -11,6 +13,10 @@ export default function Lancamentos() {
                 btnText='Novo Lançamento'
                 btnHandle={() => { }}
             />
+
+            <FilterContainer />
+
+            <Movimentations />
         </div>
     )
 }

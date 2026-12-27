@@ -1,0 +1,49 @@
+.filter-container {
+    background-color: var(--light-primary-color);
+    display: flex;
+    justify-content: space-between;
+    border: var(--default-border);
+    padding: 15px;
+    margin: 30px;
+    border-radius: 10px;
+}
+
+.filter-container label {
+    display: flex;
+    flex-direction: column;
+    color: var(--df-text-secondary-color);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.filter-container input,
+.filter-container select {
+    min-width: 150px;
+    height: 42px;
+    border: var(--default-border);
+    outline: none;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.filter-container input {
+    width: 350px;
+}
+
+.apply-filter-btn {
+    width: 150px;
+    height: 42px;
+    align-self: flex-end;
+    border: var(--default-border);
+    background-color: transparent;
+    font-weight: bold;
+    color: var(--df-text-primary-color);
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.apply-filter-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--light-primary-color);
+    cursor: pointer;
+}
