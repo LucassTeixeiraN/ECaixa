@@ -1,0 +1,164 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(29, 45, 77, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 520px;
+    background-color: var(--light-primary-color);
+    border: var(--default-border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.16);
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 20px;
+    color: var(--df-text-primary-color);
+}
+
+.modal-header p {
+    font-size: 13px;
+    color: var(--df-text-secondary-color);
+    margin-top: 4px;
+}
+
+.modal-close-btn {
+    background: transparent;
+    border: none;
+    color: var(--df-text-secondary-color);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.modal-close-btn:hover {
+    background-color: var(--background-color);
+    color: var(--df-text-primary-color);
+}
+
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.type-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.type-btn {
+    height: 40px;
+    border: var(--default-border);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--df-text-secondary-color);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.type-btn.active-entrada {
+    background-color: rgba(69, 92, 71, 0.14);
+    border-color: var(--positive-color);
+    color: var(--positive-color);
+}
+
+.type-btn.active-saida {
+    background-color: rgba(158, 79, 64, 0.14);
+    border-color: var(--negative-color);
+    color: var(--negative-color);
+}
+
+.modal-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--df-text-secondary-color);
+}
+
+.modal-field input,
+.modal-field select {
+    height: 42px;
+    padding: 0 10px;
+    border: var(--default-border);
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: var(--df-text-primary-color);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.modal-field input:focus,
+.modal-field select:focus {
+    border-color: var(--primary-color);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.modal-cancel-btn,
+.modal-save-btn {
+    height: 42px;
+    padding: 0 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-cancel-btn {
+    background-color: transparent;
+    border: var(--default-border);
+    color: var(--df-text-primary-color);
+}
+
+.modal-cancel-btn:hover {
+    background-color: var(--background-color);
+}
+
+.modal-save-btn {
+    background-color: var(--primary-color);
+    border: none;
+    color: var(--light-primary-color);
+}
+
+.modal-save-btn:hover {
+    background-color: var(--hover-blue-color);
+}

@@ -1,0 +1,101 @@
+.move-container {
+    background-color: var(--light-primary-color);
+    border: var(--default-border);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 0 30px 30px;
+}
+
+.move-header {
+    margin-bottom: 16px;
+}
+
+.move-header h1 {
+    font-size: 18px;
+    color: var(--df-text-primary-color);
+}
+
+.move-header p {
+    font-size: 13px;
+    color: var(--df-text-secondary-color);
+    margin-top: 4px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.move-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+.move-table thead th {
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--df-text-secondary-color);
+    border-bottom: var(--default-border);
+}
+
+.move-table tbody td {
+    padding: 14px;
+    color: var(--df-text-primary-color);
+    border-bottom: var(--default-border);
+}
+
+.move-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.move-table tbody tr:hover {
+    background-color: var(--background-color);
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.badge-entrada {
+    background-color: rgba(69, 92, 71, 0.14);
+    color: var(--positive-color);
+}
+
+.badge-saida {
+    background-color: rgba(158, 79, 64, 0.14);
+    color: var(--negative-color);
+}
+
+.badge-pago {
+    background-color: rgba(69, 92, 71, 0.14);
+    color: var(--positive-color);
+}
+
+.badge-pendente {
+    background-color: rgba(125, 127, 138, 0.16);
+    color: var(--df-text-secondary-color);
+}
+
+.valor-entrada {
+    color: var(--positive-color);
+    font-weight: 600;
+}
+
+.valor-saida {
+    color: var(--negative-color);
+    font-weight: 600;
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--df-text-secondary-color);
+    padding: 24px;
+}
