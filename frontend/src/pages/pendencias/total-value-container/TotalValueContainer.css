@@ -1,0 +1,24 @@
+.total-value-container {
+    background-color: var(--light-primary-color);
+    border: var(--default-border);
+    padding: 20px;
+    display: flex;
+    width: 550px;
+    height: 105px;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 10px;
+}
+
+.total-value-container .left-content {
+    display: grid;
+    gap: 10px;
+}
+
+.total-value-container .left-content p {
+    color: var(--df-text-secondary-color);
+}
+
+.total-value-container .left-content h1 {
+    color: var(--df-text-primary-color);
+}

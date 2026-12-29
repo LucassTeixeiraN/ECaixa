@@ -1,0 +1,30 @@
+.modal-actions-split {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-actions-right {
+    display: flex;
+    gap: 10px;
+}
+
+.modal-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 6px;
+    border: 1px solid rgba(158, 79, 64, 0.35);
+    background-color: transparent;
+    color: var(--negative-color);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.modal-delete-btn:hover {
+    background-color: rgba(158, 79, 64, 0.12);
+    border-color: var(--negative-color);
+}

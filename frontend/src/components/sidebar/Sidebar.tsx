@@ -7,7 +7,7 @@ import logo from "../../assets/imgs/logo leal.jpg"
 export default function Sidebar() {
     const sidebarItems = [
         { id: 1, icon: SquarePlus, text: "Lançamentos", path: "/lancamentos" },
-        { id: 2, icon: ClockArrowDown, text: "Pendências", path: "" },
+        { id: 2, icon: ClockArrowDown, text: "Pendências", path: "/pendencias" },
         { id: 0, icon: ChartNoAxesCombined, text: "Dashboard", path: "" },
         { id: 4, icon: Settings, text: "Configurações", path: "" },
     ]

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Plus } from 'lucide-react'
 import Header from '../../components/header/Header'
 import FilterContainer from './filter-container/FilterContainer'
 import Movimentations from './movimentations/Movimentations'
@@ -24,6 +25,7 @@ export default function Lancamentos() {
             <Header
                 title='Lançamentos'
                 desc='Consulte, filtre e gerencie todas as movimentações do caixa.'
+                btnIcon={Plus}
                 btnText='Novo Lançamento'
                 btnHandle={() => setIsModalOpen(true)}
             />
