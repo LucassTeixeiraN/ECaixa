@@ -99,3 +99,52 @@
     color: var(--df-text-secondary-color);
     padding: 24px;
 }
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: var(--default-border);
+}
+
+.pagination-info,
+.pagination-page {
+    font-size: 13px;
+    color: var(--df-text-secondary-color);
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagination-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+    padding: 0 12px;
+    border: var(--default-border);
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--df-text-primary-color);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--light-primary-color);
+}
+
+.pagination-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}

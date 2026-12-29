@@ -6,10 +6,10 @@ import logo from "../../assets/imgs/logo leal.jpg"
 
 export default function Sidebar() {
     const sidebarItems = [
-        { id: 0, icon: ChartNoAxesCombined, text: "Dashboard" },
-        { id: 1, icon: SquarePlus, text: "Lançamentos" },
-        { id: 2, icon: ClockArrowDown, text: "Pendências" },
-        { id: 4, icon: Settings, text: "Configurações" },
+        { id: 1, icon: SquarePlus, text: "Lançamentos", path: "/lancamentos" },
+        { id: 2, icon: ClockArrowDown, text: "Pendências", path: "" },
+        { id: 0, icon: ChartNoAxesCombined, text: "Dashboard", path: "" },
+        { id: 4, icon: Settings, text: "Configurações", path: "" },
     ]
 
     return (
@@ -24,7 +24,12 @@ export default function Sidebar() {
             <nav>
                 {sidebarItems.map(item => {
                     return (
-                        <SidebarItem key={item.id} icon={item.icon} text={item.text} />
+                        <SidebarItem
+                            key={item.id}
+                            icon={item.icon}
+                            text={item.text}
+                            path={item.path}
+                        />
                     )
                 }
                 )}

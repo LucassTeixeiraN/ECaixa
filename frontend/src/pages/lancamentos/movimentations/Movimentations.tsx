@@ -1,15 +1,21 @@
 import {
     createColumnHelper,
+    createPaginatedRowModel,
+    rowPaginationFeature,
     tableFeatures,
     useTable,
 } from "@tanstack/react-table";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type Movimentation } from "../../../types/movimation";
 import { movimentationMock } from "../../../mocks/movimentations";
 import { formatCurrency } from "../../../utils/formatCurrency";
 
 import "./Movimentations.css";
 
-const features = tableFeatures({});
+const features = tableFeatures({
+    rowPaginationFeature,
+    paginatedRowModel: createPaginatedRowModel(),
+});
 const columnHelper = createColumnHelper<typeof features, Movimentation>();
 
 const columns = columnHelper.columns([
@@ -70,7 +76,19 @@ export default function Movimentations({ data = movimentationMock }: Movimentati
         features,
         data,
         columns,
+        initialState: {
+            pagination: {
+                pageIndex: 0,
+                pageSize: 8,
+            },
+        },
     });
+
+    const pageIndex = table.state.pagination.pageIndex;
+    const pageSize = table.state.pagination.pageSize;
+    const pageCount = table.getPageCount();
+    const startItem = data.length === 0 ? 0 : pageIndex * pageSize + 1;
+    const endItem = Math.min((pageIndex + 1) * pageSize, data.length);
 
     return (
         <div className="move-container">
@@ -117,6 +135,40 @@ export default function Movimentations({ data = movimentationMock }: Movimentati
                     </tbody>
                 </table>
             </div>
+
+            {pageCount > 1 && (
+                <div className="pagination">
+                    <span className="pagination-info">
+                        Mostrando {startItem}–{endItem} de {data.length} registros
+                    </span>
+
+                    <div className="pagination-controls">
+                        <button
+                            type="button"
+                            className="pagination-btn"
+                            onClick={() => table.previousPage()}
+                            disabled={!table.getCanPreviousPage()}
+                        >
+                            <ChevronLeft size={16} />
+                            Anterior
+                        </button>
+
+                        <span className="pagination-page">
+                            Página {pageIndex + 1} de {pageCount}
+                        </span>
+
+                        <button
+                            type="button"
+                            className="pagination-btn"
+                            onClick={() => table.nextPage()}
+                            disabled={!table.getCanNextPage()}
+                        >
+                            Próxima
+                            <ChevronRight size={16} />
+                        </button>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
