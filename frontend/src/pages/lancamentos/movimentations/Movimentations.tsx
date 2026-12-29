@@ -3,25 +3,11 @@ import {
     tableFeatures,
     useTable,
 } from "@tanstack/react-table";
+import { type Movimentation } from "../../../types/movimation";
+import { movimentationMock } from "../../../mocks/movimentations";
+import { formatCurrency } from "../../../utils/formatCurrency";
 
 import "./Movimentations.css";
-
-export interface Movimentation {
-    id: number;
-    data: string;
-    descricao: string;
-    categoria: string;
-    tipo: "Entrada" | "Saída";
-    pagamento: string;
-    status: "Pago" | "Pendente";
-    valor: number;
-}
-
-const formatCurrency = (value: number) =>
-    new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL",
-    }).format(value);
 
 const features = tableFeatures({});
 const columnHelper = createColumnHelper<typeof features, Movimentation>();
@@ -75,34 +61,11 @@ const columns = columnHelper.columns([
     }),
 ]);
 
-const mockData: Movimentation[] = [
-    {
-        id: 1,
-        data: "28/12/2026",
-        descricao: "Venda de produtos",
-        categoria: "Vendas",
-        tipo: "Entrada",
-        pagamento: "PIX",
-        status: "Pago",
-        valor: 1250.0,
-    },
-    {
-        id: 2,
-        data: "27/12/2026",
-        descricao: "Conta de energia",
-        categoria: "Despesas Fixas",
-        tipo: "Saída",
-        pagamento: "Boleto",
-        status: "Pendente",
-        valor: 340.5,
-    },
-];
-
 interface MovimentationsProps {
     data?: Movimentation[];
 }
 
-export default function Movimentations({ data = mockData }: MovimentationsProps) {
+export default function Movimentations({ data = movimentationMock }: MovimentationsProps) {
     const table = useTable({
         features,
         data,

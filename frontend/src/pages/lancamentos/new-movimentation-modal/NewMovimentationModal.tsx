@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
-import type { Movimentation } from "../movimentations/Movimentations";
+import { type Movimentation } from "../../../types/movimation";
+import { getTodayDate, formatDateToBR } from "../../../utils/dateFunctions";
 
 import "./NewMovimentationModal.css";
 
@@ -10,20 +11,6 @@ interface NewMovimentationModalProps {
     onSave: (movimentation: Omit<Movimentation, "id">) => void;
 }
 
-const getTodayInputValue = () => {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = String(now.getMonth() + 1).padStart(2, "0");
-    const day = String(now.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
-};
-
-const formatInputDateToBR = (isoDate: string) => {
-    const [year, month, day] = isoDate.split("-");
-    if (!year || !month || !day) return isoDate;
-    return `${day}/${month}/${year}`;
-};
-
 export default function NewMovimentationModal({
     isOpen,
     onClose,
@@ -32,7 +19,7 @@ export default function NewMovimentationModal({
     const [tipo, setTipo] = useState<"Entrada" | "Saída">("Entrada");
     const [descricao, setDescricao] = useState("");
     const [valor, setValor] = useState("");
-    const [data, setData] = useState(getTodayInputValue);
+    const [data, setData] = useState(getTodayDate);
     const [categoria, setCategoria] = useState("Vendas");
     const [pagamento, setPagamento] = useState("PIX");
     const [status, setStatus] = useState<"Pago" | "Pendente">("Pago");
@@ -54,7 +41,7 @@ export default function NewMovimentationModal({
         setTipo("Entrada");
         setDescricao("");
         setValor("");
-        setData(getTodayInputValue());
+        setData(getTodayDate());
         setCategoria("Vendas");
         setPagamento("PIX");
         setStatus("Pago");
@@ -69,7 +56,7 @@ export default function NewMovimentationModal({
         }
 
         onSave({
-            data: formatInputDateToBR(data),
+            data: formatDateToBR(data),
             descricao: descricao.trim(),
             categoria,
             tipo,
